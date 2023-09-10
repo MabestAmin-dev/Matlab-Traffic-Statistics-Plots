@@ -1,12 +1,17 @@
+clear
+close all
+load datatraffic.mat
+
 % 2.1
+total_traffic = sum(traffic, 2);
 
 % 2.2
 figure;
-plot(years, traffic(:, 1), 'b', years, traffic(:, 2), 'r', years, traffic(:, 3), 'g');
+plot(years, traffic(:, 1), 'b', years, traffic(:, 2), 'r', years, traffic(:, 3), 'g', years, total_traffic, 'k');
 xlabel('Year');
 ylabel('Data Traffic (GB)');
 title('Mobile Data Traffic Over the Years');
-legend('2G/3G/4G', '5G', 'Fixed Wireless');
+legend('2G/3G/4G', '5G', 'Fixed Wireless', 'Total Data Traffic');
 
 % 2.3
 figure;
@@ -37,6 +42,8 @@ population = 8e9; % 8 billion people
 scaled_traffic = traffic / population * 1e9; % Convert exabytes to gigabytes
 
 % 2.6
+% the average for 2G/3G/4G is around 10.5 GB while for 5G and Fixed Wireless is
+% around 4 each
 figure;
 plot(years, scaled_traffic(:, 1), 'b', years, scaled_traffic(:, 2), 'r', years, scaled_traffic(:, 3), 'g');
 xlabel('Year');
