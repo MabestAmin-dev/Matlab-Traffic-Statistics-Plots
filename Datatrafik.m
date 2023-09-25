@@ -7,9 +7,10 @@ total_traffic = sum(traffic, 2);
 
 % 2.2
 figure;
-plot(years, traffic(:, 1), 'b', years, traffic(:, 2), 'r', years, traffic(:, 3), 'g', years, total_traffic, 'k');
+plot(years, traffic(:, 1), 'b*', years, traffic(:, 2), 'r--', ...
+    years, traffic(:, 3), 'g--', years, total_traffic, 'k:x');
 xlabel('Year');
-ylabel('Data Traffic (GB)');
+ylabel('Data Traffic (Eb)');
 title('Mobile Data Traffic Over the Years');
 legend('2G/3G/4G', '5G', 'Fixed Wireless', 'Total Data Traffic');
 

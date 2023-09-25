@@ -2,9 +2,12 @@ clear
 close all
 load euelection2014.mat
 
+for i  = 1:size(euvalet2014, 2)
+    votes(i) = sum(euvalet2014(i, :));
+end
+
 % Define election data (replace with the real data, but for now i am using an example data)
-votes = [6 19 5 10 4]; % Number of votes per party
-partyNames = {'Party1', 'Party2', 'Party3', 'Party4', 'Party5'}; % Party names
+partyNames = {'Party1', 'Party2', 'Party3', 'Party4', 'Party5', 'Party6', 'Party7', 'Party8', 'Party9', 'Party10', 'Party11'}; % Party names
 threshold = 4; % Threshold percentage
 totalSeats = 20; % Total number of seats to be allocated
 
@@ -110,7 +113,7 @@ function visualizeSeatAllocation(votes, partyNames, threshold, totalSeats)
     % Plot pie charts
     figure;
     subplot(2, 1, 1);
-    pie(allocatedSeatsModifiedSainteLague, partyNames);
+    pie(allocatedSeatsSainteLague, partyNames);
     title('Modified Sainte-Laguë Method (Pie Chart)');
     
     subplot(2, 1, 2);
